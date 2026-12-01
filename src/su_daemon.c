@@ -470,7 +470,7 @@ static int is_tmp_residue(const char *name) {
   return 0;
 }
 
-static void purge_tmp_residue(void) {
+static void purge_tmp_residue(int out_fd) {
   /*
    * Remove the exploit staging residue from /data/local/tmp.
    *
@@ -500,7 +500,13 @@ static void purge_tmp_residue(void) {
     if (dir == NULL) {
       continue;
     }
-    char path[PATH_MAX];
+    /* Collect first, then unlink after closedir(): unlinking inside the
+     * readdir loop can make readdir skip entries on filesystems with
+     * positional directory cookies.  Names are heap-allocated on purpose -- a
+     * static buffer would grow .bss and shift the dlopen'd payload layout. */
+    char **names = NULL;
+    size_t count = 0;
+    size_t cap = 0;
     struct dirent *entry = NULL;
     while ((entry = readdir(dir)) != NULL) {
       if (strcmp(entry->d_name, ".") == 0 ||
@@ -510,27 +516,87 @@ static void purge_tmp_residue(void) {
       if (!is_tmp_residue(entry->d_name)) {
         continue;
       }
-      int written = snprintf(path, sizeof(path), "%s/%s", residue_dirs[d],
-                             entry->d_name);
-      if (written <= 0 || (size_t)written >= sizeof(path)) {
-        continue;
+      if (count == cap) {
+        size_t next = cap ? cap * 2 : 16;
+        char **grown = realloc(names, next * sizeof(*grown));
+        if (grown == NULL) {
+          break;
+        }
+        names = grown;
+        cap = next;
       }
-      /*
-       * Never unlink the daemon's own listening socket.  It matches the
-       * residue prefixes, but it is live infrastructure: the app reaches root
-       * through it, so removing it would break every later `helper -c` with
-       * rc=127 until the next boot.  Compare the resolved path, not the bare
-       * name, so a socket in another directory is still treated as residue.
-       */
-      if (strcmp(path, BOOTSTRAP_SOCK_PATH) == 0) {
-        continue;
+      size_t len = strlen(entry->d_name) + 1;
+      char *copy = malloc(len);
+      if (copy == NULL) {
+        break;
       }
-      if (unlink(path) != 0) {
-        dprintf(STDERR_FILENO, "tmp purge: unlink %s: %s\n", path,
-                strerror(errno));
-      }
+      memcpy(copy, entry->d_name, len);
+      names[count++] = copy;
     }
     closedir(dir);
+
+    int removed = 0;
+    int failed = 0;
+    char path[PATH_MAX];
+    for (size_t i = 0; i < count; i++) {
+      int written = snprintf(path, sizeof(path), "%s/%s", residue_dirs[d],
+                             names[i]);
+      if (written <= 0 || (size_t)written >= sizeof(path)) {
+        failed++;
+        free(names[i]);
+        continue;
+      }
+      /* Never unlink the daemon's own listening socket: it matches the residue
+       * prefixes but is live infrastructure (removing it = rc=127 for every
+       * later `helper -c`). */
+      if (strcmp(path, BOOTSTRAP_SOCK_PATH) == 0) {
+        free(names[i]);
+        continue;
+      }
+      if (unlink(path) == 0) {
+        removed++;
+      } else {
+        failed++;
+        if (out_fd >= 0) {
+          dprintf(out_fd, "tmp purge: unlink %s: %s\n", path, strerror(errno));
+        }
+      }
+      free(names[i]);
+    }
+    free(names);
+
+    /* Prove the result by re-scanning: unlink() returning 0 is not proof the
+     * directory is clean, and a silent survivor is exactly what a scanner
+     * looks for. */
+    int survived = 0;
+    dir = opendir(residue_dirs[d]);
+    if (dir != NULL) {
+      while ((entry = readdir(dir)) != NULL) {
+        if (strcmp(entry->d_name, ".") == 0 ||
+            strcmp(entry->d_name, "..") == 0) {
+          continue;
+        }
+        if (!is_tmp_residue(entry->d_name)) {
+          continue;
+        }
+        if (snprintf(path, sizeof(path), "%s/%s", residue_dirs[d],
+                     entry->d_name) <= 0) {
+          continue;
+        }
+        if (strcmp(path, BOOTSTRAP_SOCK_PATH) == 0) {
+          continue;
+        }
+        survived++;
+        if (out_fd >= 0) {
+          dprintf(out_fd, "tmp purge: SURVIVED %s\n", path);
+        }
+      }
+      closedir(dir);
+    }
+    if (out_fd >= 0) {
+      dprintf(out_fd, "tmp purge: removed=%d failed=%d survived=%d\n", removed,
+              failed, survived);
+    }
   }
 }
 
@@ -580,13 +646,21 @@ static int run_kernelsu_late_load(struct su_request *request, int conn) {
       _exit(loader_status);
     }
     int verify_status = verify_kernelsu_control();
-    if (verify_status == 0) {
-      purge_tmp_residue();
-    }
     _exit(verify_status);
   }
+  /* Residue cleanup runs in the PARENT: the child has already unshared its
+   * mount namespace and bind-mounted the loader over /system/bin/logcat, so it
+   * would be deleting names from a view the rest of the system cannot see.
+   * Run it regardless of the child's status -- a failed install is the messiest
+   * case -- and route the report to the requesting client's stderr. */
+  int purge_fd = dup(request->stderr_fd);
   close_request_fds(request);
-  return wait_status(pid);
+  int status = wait_status(pid);
+  purge_tmp_residue(purge_fd);
+  if (purge_fd >= 0) {
+    close(purge_fd);
+  }
+  return status;
 }
 
 static void send_response(int conn, int status) {
