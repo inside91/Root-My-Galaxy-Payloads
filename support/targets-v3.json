@@ -37,14 +37,18 @@
         "SC-52F",
         "SCG32"
       ],
-      "kernelVersions": ["6.6.98"],
+      "kernelVersions": [
+        "6.6.98"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/pa3q-S938NKSUACZF1/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "6311e5ae1a381fd96b8a989e82525521ed9b00cff4e0d3020d3904eb5716587c"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-s25u-kdp",
-        "size": 6407096
+        "size": 6407096,
+        "sha256": "fa3edcc7d168637394877b30cb1f909d762dda788ec14051f4ae79edd6562d63"
       }
     },
     {
@@ -53,237 +57,343 @@
       "models": [
         "SM-S9370"
       ],
-      "kernelVersions": ["6.6.98"],
+      "kernelVersions": [
+        "6.6.98"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/psq-S9370ZCS9CZG1/cve-2026-43499-app.so",
-        "size": 125264
+        "size": 125264,
+        "sha256": "209d7feb91fc46bfec6f5ebec1f0caca47ee033c9d529e6eaf9c74bc840dd210"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-s25u-kdp",
-        "size": 6407096
+        "size": 6407096,
+        "sha256": "fa3edcc7d168637394877b30cb1f909d762dda788ec14051f4ae79edd6562d63"
       }
     },
     {
       "payloadId": "q7q-F966USQU9BZDN",
       "displayName": "Galaxy Z Fold 7 | Kernel 6.6.98",
-      "models": ["SM-F966U", "SM-F966U1"],
-      "kernelVersions": ["6.6.98"],
+      "models": [
+        "SM-F966U",
+        "SM-F966U1"
+      ],
+      "kernelVersions": [
+        "6.6.98"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/q7q-F966USQU9BZDN/cve-2026-43499-app.so",
-        "size": 111216
+        "size": 111216,
+        "sha256": "dcb20ca0186ab94e897440e478252361e6999fa20178b2c4e2fcefa6bea4d515"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-s25u-kdp",
-        "size": 6407096
+        "size": 6407096,
+        "sha256": "fa3edcc7d168637394877b30cb1f909d762dda788ec14051f4ae79edd6562d63"
       }
     },
     {
       "payloadId": "e3q-S928USQS6DZF2",
       "displayName": "Galaxy S24 Ultra | Kernel 6.1.145",
-      "models": ["SM-S928U"],
-      "kernelVersions": ["6.1.145"],
+      "models": [
+        "SM-S928U"
+      ],
+      "kernelVersions": [
+        "6.1.145"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/e3q-S928USQS6DZF2/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "693d86f889f3137cfc7d455b1ff9aa4673bd112c98a9ff68382e98b5adc10dbd"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-e3q-S928USQS6DZF2-kdp",
-        "size": 4726416
+        "size": 4726416,
+        "sha256": "50c10e5110048b901287c311e6cff12d4f59fff888b1e6023db7bb6f7ddbed88"
       }
     },
     {
       "payloadId": "e2s-S926BXXUEDZDR",
       "displayName": "Galaxy S24+ | Kernel 6.1.157",
-      "models": ["SM-S926B"],
-      "kernelVersions": ["6.1.157"],
+      "models": [
+        "SM-S926B"
+      ],
+      "kernelVersions": [
+        "6.1.157"
+      ],
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/e2s-S926BXXUEDZDR/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "b1fe6dcc2e4d5cbfc13679f2086835c0a2ab2be5624f122b23b0c30954670552"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-e2s-S926BXXUEDZDR-kdp",
-        "size": 4780056
+        "size": 4780056,
+        "sha256": "dc3eb02640492a8d6f78f8515c6ae5c75ddbfa593f53cd0f3efdfc82a29c4219"
       }
     },
     {
       "payloadId": "e1s-S921BXXSFDZE1",
       "displayName": "Galaxy S24 | Kernel 6.1.157",
-      "models": ["SM-S921B"],
-      "kernelVersions": ["6.1.157"],
+      "models": [
+        "SM-S921B"
+      ],
+      "kernelVersions": [
+        "6.1.157"
+      ],
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/e1s-S921BXXSFDZE1/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "cde4e9ca1f235f11940513c897de23c97f89f70c7ef0104d071ff1acbbcf1776"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-e1s-S921BXXSFDZE1-kdp",
-        "size": 4920520
+        "size": 4920520,
+        "sha256": "614fc59233d81d3b038c5450501c5a89775bef1305295e8151b605b0bf298ba0"
       }
     },
     {
       "payloadId": "essi-A566EXXSCCZG6",
       "displayName": "Galaxy A56 5G | Kernel 6.6.102",
-      "models": ["SM-A5660", "SM-A566B", "SM-A566E", "SM-A566S", "SM-A566U1", "SM-A566W"],
-      "kernelVersions": ["6.6.102"],
+      "models": [
+        "SM-A5660",
+        "SM-A566B",
+        "SM-A566E",
+        "SM-A566S",
+        "SM-A566U1",
+        "SM-A566W"
+      ],
+      "kernelVersions": [
+        "6.6.102"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/essi-A566EXXSCCZG6/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "f28050c5f291386ec539aac668b218d88ab8df43ec159978b2a7b71a329b0bd5"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-A566EXXSCCZG6-kdp",
-        "size": 4765336
+        "size": 4765336,
+        "sha256": "9fd53d55ec85ec600b88cc0f66af1a094381feb6bea64b5422b3aa706aab08c8"
       }
     },
     {
       "payloadId": "a36xq-A366WVLS3AYG1",
       "displayName": "Galaxy A36 5G | Kernel 6.6.46",
-      "models": ["SM-A366W"],
-      "kernelVersions": ["6.6.46"],
+      "models": [
+        "SM-A366W"
+      ],
+      "kernelVersions": [
+        "6.6.46"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a36xq-A366WVLS3AYG1/cve-2026-43499-app.so",
-        "size": 128688
+        "size": 128688,
+        "sha256": "481e3425d5038b7b51820d626783d5b1afb50c3358075582f14c94e5d7b52eec"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-A366WVLS3AYG1-kdp",
-        "size": 4889120
+        "size": 4889120,
+        "sha256": "2288f5f061f9dc9b27f6a3409ab68592c2050f78306dad09348f2363d5380b42"
       }
     },
     {
       "payloadId": "dm3q-S9180ZHS8FZF5",
       "displayName": "Galaxy S23 Ultra | Kernel 5.15.189",
-      "models": ["SM-S9180", "SM-S918B", "SM-S918N", "SM-S918Q", "SM-S918U", "SM-S918W", "SM-S918U1"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-S9180",
+        "SM-S918B",
+        "SM-S918N",
+        "SM-S918Q",
+        "SM-S918U",
+        "SM-S918W",
+        "SM-S918U1"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/dm3q-S9180ZHS8FZF5/cve-2026-43499-app.so",
-        "size": 137728
+        "size": 137728,
+        "sha256": "55586f8e13e2ef57b33a94a8d36f33d6f01f2881310b1fbe5e764bb06ba78bb2"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-dm3q-S9180ZHS8FZF5-kdp",
-        "size": 4556352
+        "size": 4556352,
+        "sha256": "077797b6cd07621b4352a55bbcfb03cb86a33f0fb044aeb4706445a21215eb57"
       }
     },
     {
       "payloadId": "e1s-S921NKSSFDZF3",
       "displayName": "Galaxy S24 | Kernel 6.1.157",
-      "models": ["SM-S921N"],
-      "kernelVersions": ["6.1.157"],
+      "models": [
+        "SM-S921N"
+      ],
+      "kernelVersions": [
+        "6.1.157"
+      ],
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/e1s-S921NKSSFDZF3/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "1256ab0c500cb44ed46bf79dcf7331bf8e23fe1b047dd980e6048a3ae01a4245"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-e1s-S921NKSSFDZF3-kdp",
-        "size": 4758872
+        "size": 4758872,
+        "sha256": "063586e2625af622bf7de847cb6e1cd492ab78e84f655340d356e8db4798121a"
       }
     },
     {
       "payloadId": "a54x-A546EXXSLFZG3",
       "displayName": "Galaxy A54 5G (L) | Kernel 5.15.189",
-      "models": ["SM-A546E"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-A546E"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a54x-A546EXXSLFZG3/cve-2026-43499-app.so",
-        "size": 135928
+        "size": 135928,
+        "sha256": "fa55d253eee9e9a08d2447e72a26d9e7f4b260a18f2021b4fe1f8ef7167275c4"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSLFZG3-kdp-v331",
-        "size": 3761232
+        "size": 3761232,
+        "sha256": "f3c59b2ba1577247e95b1aa5f06ccdc25cf60bc4cc7bd97fb4ee131a319bed4d"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     },
     {
       "payloadId": "a54x-A546EXXSKFZF4",
       "displayName": "Galaxy A54 | Kernel 5.15.189",
-      "models": ["SM-A546E"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-A546E"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a54x-A546EXXSKFZF4/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "cf1e8cf7d62425fcc96f9cb30c3fcb057e0e3e3eb7efcd29fbe457ee6da5a06c"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSKFZF4-kdp",
-        "size": 3950480
+        "size": 3950480,
+        "sha256": "e3d96dbb2f7105b19739a40747f111ff78b4bdb2bf21f405fbe75bd41c126e10"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     },
     {
       "payloadId": "a54x-A546BXXSLFZG3",
       "displayName": "Galaxy A54 | Kernel 5.15.189",
-      "models": ["SM-A546B"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-A546B"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a54x-A546BXXSLFZG3/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "a42968d2fb5206a83c21a26787580b7ea4046760d98cac5aaf466b6b06643881"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSKFZF4-kdp",
-        "size": 3950480
+        "size": 3950480,
+        "sha256": "e3d96dbb2f7105b19739a40747f111ff78b4bdb2bf21f405fbe75bd41c126e10"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     },
     {
       "payloadId": "m54xxx-M546BXXUCFZE5",
       "displayName": "Galaxy M54 | Kernel 5.15.189",
-      "models": ["SM-M546B"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-M546B"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/m54xxx-M546BXXUCFZE5/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "d1df68a5a680f17045c6bd93321acf73c363d021cc84fb0212afbd08ed8a36ad"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSKFZF4-kdp",
-        "size": 3950480
+        "size": 3950480,
+        "sha256": "e3d96dbb2f7105b19739a40747f111ff78b4bdb2bf21f405fbe75bd41c126e10"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     },
     {
       "payloadId": "a26x-A266BXXSBCZG2",
       "displayName": "Galaxy A26 | Kernel 5.15.189",
-      "models": ["SM-A266B"],
-      "kernelVersions": ["5.15.189"],
+      "models": [
+        "SM-A266B"
+      ],
+      "kernelVersions": [
+        "5.15.189"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a26x-A266BXXSBCZG2/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "4c5fdec636571c3fdf7d6428db380f3da4c2df264c21abd442753986fb24d915"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSKFZF4-kdp",
-        "size": 3950480
+        "size": 3950480,
+        "sha256": "e3d96dbb2f7105b19739a40747f111ff78b4bdb2bf21f405fbe75bd41c126e10"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     },
     {
       "payloadId": "a35x-A356EXXU5CYI8",
       "displayName": "Galaxy A35 | Kernel 5.15.180",
-      "models": ["SM-A356E"],
-      "kernelVersions": ["5.15.180"],
+      "models": [
+        "SM-A356E"
+      ],
+      "kernelVersions": [
+        "5.15.180"
+      ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a35x-A356EXXU5CYI8/cve-2026-43499-app.so",
-        "size": 104128
+        "size": 104128,
+        "sha256": "2679a387062b888a0b35d2277cf1d2d96099ea1b8ee8f32214b9499458d772fd"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSKFZF4-kdp",
-        "size": 3950480
+        "size": 3950480,
+        "sha256": "e3d96dbb2f7105b19739a40747f111ff78b4bdb2bf21f405fbe75bd41c126e10"
       },
       "kernelsu-next": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-next-a54x-A546EXXSKFZF4-kdp",
-        "size": 4083520
+        "size": 4083520,
+        "sha256": "2f674aba50ad7320f17532ba06a570031453665840b52b810b878d0a7b26076c"
       }
     }
   ]

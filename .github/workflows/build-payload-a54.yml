@@ -230,6 +230,7 @@ jobs:
           fi
 
           SO_SIZE=$(stat -c%s "${SO_FILE}")
+          SO_SHA256=$(sha256sum "${SO_FILE}" | awk '{print $1}')
 
           if [ "${SO_SIZE}" -le 0 ]; then
             echo "ERROR: Invalid .so size: ${SO_SIZE}"
@@ -237,6 +238,7 @@ jobs:
           fi
 
           echo "SO_SIZE=${SO_SIZE}" >> "${GITHUB_ENV}"
+          echo "SO_SHA256=${SO_SHA256}" >> "${GITHUB_ENV}"
 
           echo
           echo "========================================"
@@ -245,6 +247,7 @@ jobs:
           echo
           echo "File : ${SO_FILE}"
           echo "Bytes: ${SO_SIZE}"
+          echo "SHA256: ${SO_SHA256}"
           echo
           ls -lh "${SO_FILE}"
           echo
@@ -274,6 +277,7 @@ jobs:
           json_file = "support/targets-v3.json"
           profile = os.environ["PROFILE"]
           so_size = int(os.environ["SO_SIZE"])
+          so_sha256 = os.environ["SO_SHA256"]
 
           def matching_brace(text, start):
               depth = 0
@@ -374,6 +378,20 @@ jobs:
               print(f"ERROR: Could not update exploit.size for {profile}.")
               sys.exit(1)
 
+          sha_pattern = re.compile(
+              r'("exploit"\s*:\s*\{.*?"sha256"\s*:\s*)"[0-9a-fA-F]{64}"',
+              re.DOTALL,
+          )
+          updated_payload, sha_count = sha_pattern.subn(
+              lambda m: f'{m.group(1)}"{so_sha256}"',
+              updated_payload,
+              count=1,
+          )
+
+          if sha_count != 1:
+              print(f"ERROR: Could not update exploit.sha256 for {profile}.")
+              sys.exit(1)
+
           updated = original[:payload_start] + updated_payload + original[payload_end + 1:]
 
           try:
@@ -389,6 +407,7 @@ jobs:
           print(f"  payloadId : {profile}")
           print(f"  old size  : {old_size}")
           print(f"  new size  : {so_size}")
+          print(f"  sha256    : {so_sha256}")
           print()
           print("SUCCESS: targets-v3.json size updated without reformatting.")
           PY
@@ -427,17 +446,25 @@ jobs:
               found = True
 
               actual_size = payload.get("exploit", {}).get("size")
+              expected_sha = os.environ["SO_SHA256"]
+              actual_sha = payload.get("exploit", {}).get("sha256")
 
               print(f"Profile       : {profile}")
               print(f"Expected size : {expected_size}")
               print(f"Manifest size : {actual_size}")
+              print(f"Expected sha  : {expected_sha}")
+              print(f"Manifest sha  : {actual_sha}")
               print()
 
               if actual_size != expected_size:
                   print("ERROR: Manifest size does not match .so size!")
                   sys.exit(1)
 
-              print("SUCCESS: Size matches.")
+              if (actual_sha or "").lower() != expected_sha.lower():
+                  print("ERROR: Manifest sha256 does not match .so sha256!")
+                  sys.exit(1)
+
+              print("SUCCESS: Size and sha256 match.")
 
               break
 
