@@ -257,8 +257,8 @@
       ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/artifacts/a54x-A546EXXSLFZG3/cve-2026-43499-app.so",
-        "size": 135928,
-        "sha256": "fa55d253eee9e9a08d2447e72a26d9e7f4b260a18f2021b4fe1f8ef7167275c4"
+        "size": 136192,
+        "sha256": "e424731d33f964d5db2ed396ddac99da683a286e6c90a55a22e62c529ebcc6eb"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/inside91/Root-My-Galaxy-Payloads/a54x-test/kernelsu/ksud-a54x-A546EXXSLFZG3-kdp-v331",
