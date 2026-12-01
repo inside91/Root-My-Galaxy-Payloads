@@ -526,7 +526,13 @@ cleanup:
       pr_error("root umh prepublish rollback failed\n");
     }
   } else if (!complete_done) {
-    pr_error("root umh published but incomplete; scratch retained\n");
+    /* The work item was published but the kernel never reported completion.
+     * Counters (refcnt/nr_active/nr_inflight) and scratch stay in place on
+     * purpose: the item may still be executing, so rolling them back here
+     * would race the worker. Report it as fatal so this run is not mistaken
+     * for a clean miss; the pool is only fully clean after a reboot. */
+    pr_error("root umh FATAL published but incomplete; pool counters and "
+             "scratch retained, state unsafe until reboot\n");
   }
 
   if (scratch_saved && (!published || complete_done)) {
