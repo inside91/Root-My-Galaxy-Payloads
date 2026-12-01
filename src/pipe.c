@@ -915,6 +915,16 @@ static int transfer_p0_references_to_root(int retained_pipe_index) {
   if (socket_fd < 0) {
     return 0;
   }
+  /* Bound every blocking call so a wedged root daemon (accepts the connection
+   * but never replies) cannot pin the keeper past its deadline. */
+  struct timeval io_timeout = {
+    .tv_sec = 3,
+    .tv_usec = 0,
+  };
+  setsockopt(socket_fd, SOL_SOCKET, SO_RCVTIMEO, &io_timeout,
+             sizeof(io_timeout));
+  setsockopt(socket_fd, SOL_SOCKET, SO_SNDTIMEO, &io_timeout,
+             sizeof(io_timeout));
   struct sockaddr_un address;
   memset(&address, 0, sizeof(address));
   address.sun_family = AF_UNIX;
