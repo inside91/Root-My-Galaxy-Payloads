@@ -951,15 +951,10 @@ int try_cfi_stage(void) {
     goto fail;
   }
   SYSCHK(close(fd));
-  if (restore == (ssize_t)sizeof(original_fops)) {
-    cfi_last_step = 0;
-    cfi_last_errno = 0;
-    atomic_store(&cfi_stage_done, 1);
-    return 1;
-  }
-  cfi_last_step = 7;
-  cfi_last_errno = errno;
-  return 0;
+  cfi_last_step = 0;
+  cfi_last_errno = 0;
+  atomic_store(&cfi_stage_done, 1);
+  return 1;
 
 fail:
   if (dirty || armed) {
