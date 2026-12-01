@@ -498,6 +498,10 @@ static void purge_tmp_residue(int out_fd) {
   for (size_t d = 0; residue_dirs[d] != NULL; ++d) {
     DIR *dir = opendir(residue_dirs[d]);
     if (dir == NULL) {
+      if (out_fd >= 0) {
+        dprintf(out_fd, "tmp purge: opendir %s failed: %s\n", residue_dirs[d],
+                strerror(errno));
+      }
       continue;
     }
     /* Collect first, then unlink after closedir(): unlinking inside the
@@ -507,6 +511,7 @@ static void purge_tmp_residue(int out_fd) {
     char **names = NULL;
     size_t count = 0;
     size_t cap = 0;
+    int incomplete = 0;
     struct dirent *entry = NULL;
     while ((entry = readdir(dir)) != NULL) {
       if (strcmp(entry->d_name, ".") == 0 ||
@@ -520,6 +525,7 @@ static void purge_tmp_residue(int out_fd) {
         size_t next = cap ? cap * 2 : 16;
         char **grown = realloc(names, next * sizeof(*grown));
         if (grown == NULL) {
+          incomplete = 1;
           break;
         }
         names = grown;
@@ -528,6 +534,7 @@ static void purge_tmp_residue(int out_fd) {
       size_t len = strlen(entry->d_name) + 1;
       char *copy = malloc(len);
       if (copy == NULL) {
+        incomplete = 1;
         break;
       }
       memcpy(copy, entry->d_name, len);
@@ -594,8 +601,9 @@ static void purge_tmp_residue(int out_fd) {
       closedir(dir);
     }
     if (out_fd >= 0) {
-      dprintf(out_fd, "tmp purge: removed=%d failed=%d survived=%d\n", removed,
-              failed, survived);
+      dprintf(out_fd, "tmp purge: removed=%d failed=%d survived=%d%s\n", removed,
+              failed, survived,
+              incomplete ? " (incomplete: name collection aborted)" : "");
     }
   }
 }
