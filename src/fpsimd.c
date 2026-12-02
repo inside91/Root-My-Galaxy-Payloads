@@ -111,14 +111,28 @@ void slide_fpsimd_stack_copy(void) {
   atomic_store(&fpsimd_record_size, 0);
   errno = 0;
   long tg = syscall(SYS_tgkill, getpid(), tid, SIGUSR2);
-  while (!atomic_load(&fpsimd_handler_status))
-    __asm__ volatile("yield" ::: "memory");
+  if (tg == 0) {
+    /* Bound the wait: if the signal is not delivered the flag stays 0 and
+       this loop would spin forever. */
+    for (long spins = 0; !atomic_load(&fpsimd_handler_status); spins++) {
+      if (spins > 100000000L) {
+        pr_error("fpsimd handler wait timed out\n");
+        break;
+      }
+      __asm__ volatile("yield" ::: "memory");
+    }
+  }
   int hstatus = atomic_load(&fpsimd_handler_status);
   int recsz = atomic_load(&fpsimd_record_size);
 
   atomic_store(&slide_consume_go, 1);
-  while (!atomic_load(&slide_consume_stop))
+  for (long spins = 0; !atomic_load(&slide_consume_stop); spins++) {
+    if (spins > 100000000L) {
+      pr_error("fpsimd consumer wait timed out\n");
+      break;
+    }
     __asm__ volatile("yield" ::: "memory");
+  }
   atomic_store(&slide_consume_go, 0);
 
   int sched_ok = atomic_load(&slide_consume_sched_ok);
