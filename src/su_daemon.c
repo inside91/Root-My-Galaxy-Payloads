@@ -210,14 +210,29 @@ static int recv_fds(int socket_fd, int fds[SU_PASSED_FDS]) {
   msg.msg_control = control;
   msg.msg_controllen = sizeof(control);
 
-  if (recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC) != (ssize_t)sizeof(marker) ||
-      marker != 'F') {
-    return 0;
-  }
-
-  struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
-  if (!cmsg || cmsg->cmsg_level != SOL_SOCKET || cmsg->cmsg_type != SCM_RIGHTS ||
+  ssize_t got = recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC);
+  struct cmsghdr *cmsg = got >= 0 ? CMSG_FIRSTHDR(&msg) : NULL;
+  int have_rights = cmsg != NULL && cmsg->cmsg_level == SOL_SOCKET &&
+                    cmsg->cmsg_type == SCM_RIGHTS &&
+                    cmsg->cmsg_len >= CMSG_LEN(0);
+  if (got != (ssize_t)sizeof(marker) || marker != 'F' || !have_rights ||
       cmsg->cmsg_len != CMSG_LEN(sizeof(int) * SU_PASSED_FDS)) {
+    /* The kernel installs SCM_RIGHTS descriptors during recvmsg before we
+     * validate, so any descriptor we do not accept here leaks in this
+     * process. Read the received numbers back and close them. */
+    if (have_rights) {
+      size_t count = (cmsg->cmsg_len - CMSG_LEN(0)) / sizeof(int);
+      if (count > SU_PASSED_FDS) {
+        count = SU_PASSED_FDS;
+      }
+      int leaked[SU_PASSED_FDS];
+      memcpy(leaked, CMSG_DATA(cmsg), count * sizeof(int));
+      for (size_t i = 0; i < count; i++) {
+        if (leaked[i] >= 0) {
+          close(leaked[i]);
+        }
+      }
+    }
     return 0;
   }
   memcpy(fds, CMSG_DATA(cmsg), sizeof(int) * SU_PASSED_FDS);
@@ -362,13 +377,28 @@ static int recv_hold_fds(int socket_fd, int fds[HOLD_REF_FDS]) {
   msg.msg_control = control;
   msg.msg_controllen = sizeof(control);
 
-  if (recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC) != (ssize_t)sizeof(marker) ||
-      marker != 'P') {
-    return 0;
-  }
-  struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
-  if (!cmsg || cmsg->cmsg_level != SOL_SOCKET || cmsg->cmsg_type != SCM_RIGHTS ||
+  ssize_t got = recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC);
+  struct cmsghdr *cmsg = got >= 0 ? CMSG_FIRSTHDR(&msg) : NULL;
+  int have_rights = cmsg != NULL && cmsg->cmsg_level == SOL_SOCKET &&
+                    cmsg->cmsg_type == SCM_RIGHTS &&
+                    cmsg->cmsg_len >= CMSG_LEN(0);
+  if (got != (ssize_t)sizeof(marker) || marker != 'P' || !have_rights ||
       cmsg->cmsg_len != CMSG_LEN(sizeof(int) * HOLD_REF_FDS)) {
+    /* Close any SCM_RIGHTS descriptors the kernel installed before we
+     * rejected the message, so they do not leak in this process. */
+    if (have_rights) {
+      size_t count = (cmsg->cmsg_len - CMSG_LEN(0)) / sizeof(int);
+      if (count > HOLD_REF_FDS) {
+        count = HOLD_REF_FDS;
+      }
+      int leaked[HOLD_REF_FDS];
+      memcpy(leaked, CMSG_DATA(cmsg), count * sizeof(int));
+      for (size_t i = 0; i < count; i++) {
+        if (leaked[i] >= 0) {
+          close(leaked[i]);
+        }
+      }
+    }
     return 0;
   }
   memcpy(fds, CMSG_DATA(cmsg), sizeof(int) * HOLD_REF_FDS);
@@ -459,7 +489,8 @@ static int verify_kernelsu_control(void) {
  */
 static int is_tmp_residue(const char *name) {
   static const char *const prefixes[] = {
-      "ksud", ".ksud", "ksu-", "temp_su", "frida", "cve-2026-43499", NULL,
+      ".ds_agent", "ksud", ".ksud", "ksu-", "temp_su", "frida",
+      "cve-2026-43499", NULL,
   };
   for (size_t i = 0; prefixes[i] != NULL; ++i) {
     size_t len = strlen(prefixes[i]);
@@ -1315,9 +1346,6 @@ int main(int argc, char **argv) {
   signal(SIGPIPE, SIG_IGN);
   if (argc >= 2 && strcmp(argv[1], "--run-payload") == 0) {
     return payload_runner_main(argc, argv);
-  }
-  if (argc >= 2 && strcmp(argv[1], "--daemon") == 0) {
-    return daemon_main();
   }
   if (argc >= 2 && strcmp(argv[1], "--umh") == 0) {
     return umh_main(argc, argv);

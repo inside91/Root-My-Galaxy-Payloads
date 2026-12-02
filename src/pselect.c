@@ -20,12 +20,15 @@ int slide_pselect_global_word(int waiter_word) {
 int slide_pselect_put_global_word(
     fd_set *in, fd_set *out, fd_set *ex, int words_per_set,
     int global_word, uint64_t value) {
-  if (global_word < 0) {
+  if (global_word < 0 || words_per_set <= 0) {
     return 0;
   }
 
   int set_idx = global_word / words_per_set;
   int word_idx = global_word % words_per_set;
+  if (word_idx >= (int)(FD_SETSIZE / (8 * sizeof(unsigned long)))) {
+    return 0;
+  }
   switch (set_idx) {
     case 0:
       fdset_put_word(in, word_idx, value);

@@ -272,7 +272,7 @@ __attribute__((constructor)) static void load(void) {
       uintptr_t offset = atomic_load(&app_p0_state->offset);
       uintptr_t gate_page = atomic_load(&app_p0_state->gate_page_struct);
       uintptr_t probe_page = atomic_load(&app_p0_state->probe_page_struct);
-      char offset_arg[16];
+      char offset_arg[32];
       char gate_page_arg[24];
       char probe_page_arg[24];
       snprintf(offset_arg, sizeof(offset_arg), "0x%zx", offset);

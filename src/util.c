@@ -561,22 +561,31 @@ pid_t clone_leak_child(void) {
   return child;
 }
 
+static void *xcalloc(size_t count, size_t size) {
+  void *p = calloc(count, size);
+  if (p == NULL) {
+    pr_error("ctx alloc failed count=%zu size=%zu\n", count, size);
+    _exit(1);
+  }
+  return p;
+}
+
 void prepare_ctxs(void) {
   prepare_ctx.mm_cnt = 32 * mm_objs_per_slab;
-  prepare_ctx.childs = calloc(sizeof(pid_t), prepare_ctx.mm_cnt);
-  prepare_ctx.memfds = calloc(sizeof(int), prepare_ctx.mm_cnt);
+  prepare_ctx.childs = xcalloc(prepare_ctx.mm_cnt, sizeof(pid_t));
+  prepare_ctx.memfds = xcalloc(prepare_ctx.mm_cnt, sizeof(int));
 
   spray_ctx.mm_cnt = (1 + MM_PARTIALS) * mm_objs_per_slab;
-  spray_ctx.childs = calloc(sizeof(pid_t), spray_ctx.mm_cnt);
-  spray_ctx.memfds = calloc(sizeof(int), spray_ctx.mm_cnt);
+  spray_ctx.childs = xcalloc(spray_ctx.mm_cnt, sizeof(pid_t));
+  spray_ctx.memfds = xcalloc(spray_ctx.mm_cnt, sizeof(int));
 
   pre_ctx.mm_cnt = mm_objs_per_slab - 1;
-  pre_ctx.childs = calloc(sizeof(pid_t), pre_ctx.mm_cnt);
-  pre_ctx.memfds = calloc(sizeof(int), pre_ctx.mm_cnt);
+  pre_ctx.childs = xcalloc(pre_ctx.mm_cnt, sizeof(pid_t));
+  pre_ctx.memfds = xcalloc(pre_ctx.mm_cnt, sizeof(int));
 
   post_ctx.mm_cnt = mm_objs_per_slab;
-  post_ctx.childs = calloc(sizeof(pid_t), post_ctx.mm_cnt);
-  post_ctx.memfds = calloc(sizeof(int), post_ctx.mm_cnt);
+  post_ctx.childs = xcalloc(post_ctx.mm_cnt, sizeof(pid_t));
+  post_ctx.memfds = xcalloc(post_ctx.mm_cnt, sizeof(int));
 }
 
 uintptr_t prepare_good_kernel_page(int payload_mode) {
