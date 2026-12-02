@@ -615,7 +615,10 @@ int pipe_phys_read(
 
   ssize_t got = read(pipefd[0], out, len);
   int ok = got == (ssize_t)len;
-  kernel_write_data(fd, buf_addr, &saved, sizeof(saved));
+  if (kernel_write_data(fd, buf_addr, &saved, sizeof(saved)) !=
+      (ssize_t)sizeof(saved)) {
+    pr_error("pipe phys read: restore failed, forged pipe_buffer left live\n");
+  }
   return ok;
 }
 
@@ -643,7 +646,10 @@ int pipe_phys_write(
 
   ssize_t wrote = write(pipefd[1], data, len);
   int ok = wrote == (ssize_t)len;
-  kernel_write_data(fd, buf_addr, &saved, sizeof(saved));
+  if (kernel_write_data(fd, buf_addr, &saved, sizeof(saved)) !=
+      (ssize_t)sizeof(saved)) {
+    pr_error("pipe phys write: restore failed, forged pipe_buffer left live\n");
+  }
   return ok;
 }
 
