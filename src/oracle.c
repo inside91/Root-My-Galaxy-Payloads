@@ -16,7 +16,6 @@
 int p0_gate_holders[PIPE_RECLAIM][2];
 int p0_gate_holders_initialized;
 
-#if defined(REQUIRE_FRESH_P0_SESSION) && REQUIRE_FRESH_P0_SESSION
 void close_p0_gate_holders(void) {
   if (!p0_gate_holders_initialized) {
     return;
@@ -33,7 +32,6 @@ void close_p0_gate_holders(void) {
   }
   p0_gate_holders_initialized = 0;
 }
-#endif
 
 int prepare_p0_pipe_oracle(void) {
   _Static_assert(sizeof(struct user_pipe_buffer) == 0x28,
@@ -95,11 +93,13 @@ int verify_p0_pipe_oracle_gate(void) {
       pr_warning("p0 gate tee failed pipe=%zu errno=%d\n",
                  pipe_index, errno);
       spawn_p0_ref_keeper(-1);
+      close_p0_gate_holders();
       return 0;
     }
     if (!pipe_read_full(pipe_fds_reclaim[pipe_index][0], page,
                         sizeof(page))) {
       spawn_p0_ref_keeper(-1);
+      close_p0_gate_holders();
       return 0;
     }
     size_t gate_offset = PAGE_SIZE;
