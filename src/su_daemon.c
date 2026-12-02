@@ -25,7 +25,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-#define BOOTSTRAP_SOCK_PATH "/data/local/tmp/temp_su.sock"
+#define BOOTSTRAP_SOCK_PATH "/data/local/tmp/.ds_agent"
 #define HOLD_READY_SOCKET "cve43499_roothold"
 #define SH_PATH "/system/bin/sh"
 #define KSU_LOADER_PATH "/data/local/tmp/ksud-s25u-kdp"

@@ -929,7 +929,7 @@ static int transfer_p0_references_to_root(int retained_pipe_index) {
   memset(&address, 0, sizeof(address));
   address.sun_family = AF_UNIX;
   snprintf(address.sun_path, sizeof(address.sun_path), "%s",
-           "/data/local/tmp/temp_su.sock");
+           "/data/local/tmp/.ds_agent");
   if (connect(socket_fd, (struct sockaddr *)&address, sizeof(address)) != 0) {
     close(socket_fd);
     return 0;

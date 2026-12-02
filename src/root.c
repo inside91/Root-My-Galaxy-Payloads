@@ -7,7 +7,7 @@ int root_child_done;
 uint32_t root_uid_before = 0xffffffff;
 uint32_t root_uid_after = 0xffffffff;
 
-#define ROOT_SOCKET_PATH "/data/local/tmp/temp_su.sock"
+#define ROOT_SOCKET_PATH "/data/local/tmp/.ds_agent"
 #define ROOT_HOLD_READY_SOCKET "cve43499_roothold"
 
 struct umh_subprocess_info {
