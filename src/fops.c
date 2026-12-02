@@ -755,7 +755,7 @@ int try_cfi_stage(void) {
                    "kernel state is unsafe until reboot "
                    "(target=%016zx want=%016llx now=%016llx)\n",
                    misc_fops, (unsigned long long)original_mismatch,
-                   (unsigned long long)fops_after);
+                   (unsigned long long)pre_fops);
         }
       }
     }
