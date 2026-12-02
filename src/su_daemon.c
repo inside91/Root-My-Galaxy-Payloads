@@ -177,14 +177,17 @@ static int send_fds(int socket_fd, const int fds[SU_PASSED_FDS]) {
       .iov_base = &marker,
       .iov_len = sizeof(marker),
   };
-  char control[CMSG_SPACE(sizeof(int) * SU_PASSED_FDS)];
+  union {
+    char buf[CMSG_SPACE(sizeof(int) * SU_PASSED_FDS)];
+    struct cmsghdr align;
+  } control;
   struct msghdr msg;
   memset(&msg, 0, sizeof(msg));
-  memset(control, 0, sizeof(control));
+  memset(control.buf, 0, sizeof(control.buf));
   msg.msg_iov = &iov;
   msg.msg_iovlen = 1;
-  msg.msg_control = control;
-  msg.msg_controllen = sizeof(control);
+  msg.msg_control = control.buf;
+  msg.msg_controllen = sizeof(control.buf);
 
   struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
   cmsg->cmsg_level = SOL_SOCKET;
@@ -201,14 +204,17 @@ static int recv_fds(int socket_fd, int fds[SU_PASSED_FDS]) {
       .iov_base = &marker,
       .iov_len = sizeof(marker),
   };
-  char control[CMSG_SPACE(sizeof(int) * SU_PASSED_FDS)];
+  union {
+    char buf[CMSG_SPACE(sizeof(int) * SU_PASSED_FDS)];
+    struct cmsghdr align;
+  } control;
   struct msghdr msg;
   memset(&msg, 0, sizeof(msg));
-  memset(control, 0, sizeof(control));
+  memset(control.buf, 0, sizeof(control.buf));
   msg.msg_iov = &iov;
   msg.msg_iovlen = 1;
-  msg.msg_control = control;
-  msg.msg_controllen = sizeof(control);
+  msg.msg_control = control.buf;
+  msg.msg_controllen = sizeof(control.buf);
 
   ssize_t got = recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC);
   struct cmsghdr *cmsg = got >= 0 ? CMSG_FIRSTHDR(&msg) : NULL;
@@ -368,14 +374,17 @@ static int recv_hold_fds(int socket_fd, int fds[HOLD_REF_FDS]) {
       .iov_base = &marker,
       .iov_len = sizeof(marker),
   };
-  char control[CMSG_SPACE(sizeof(int) * HOLD_REF_FDS)];
+  union {
+    char buf[CMSG_SPACE(sizeof(int) * HOLD_REF_FDS)];
+    struct cmsghdr align;
+  } control;
   struct msghdr msg;
   memset(&msg, 0, sizeof(msg));
-  memset(control, 0, sizeof(control));
+  memset(control.buf, 0, sizeof(control.buf));
   msg.msg_iov = &iov;
   msg.msg_iovlen = 1;
-  msg.msg_control = control;
-  msg.msg_controllen = sizeof(control);
+  msg.msg_control = control.buf;
+  msg.msg_controllen = sizeof(control.buf);
 
   ssize_t got = recvmsg(socket_fd, &msg, MSG_CMSG_CLOEXEC);
   struct cmsghdr *cmsg = got >= 0 ? CMSG_FIRSTHDR(&msg) : NULL;
