@@ -494,6 +494,25 @@ static void purge_tmp_residue(int out_fd) {
    * staging files).  A blanket wipe would destroy unrelated application data
    * as a side effect of installing root, so the filter stays.
    */
+  /* unlink() needs only write+search on the directory; opendir() needs read,
+   * which this daemon's domain lacks on shell_data_file (it can create and
+   * remove entries but not enumerate them, so the readdir scan below gets
+   * EACCES and removes nothing).  Remove the known fixed staging paths
+   * directly first. */
+  static const char *const known_residue[] = {
+      KSU_LOADER_PATH,
+      KSU_STAGE_PATH,
+      "/data/local/tmp/ksu-exploit.log",
+      "/data/local/tmp/ksu-helper",
+      "/data/local/tmp/ksu-payload",
+      "/data/local/tmp/cve-2026-43499-root",
+      NULL,
+  };
+  for (size_t i = 0; known_residue[i] != NULL; ++i) {
+    if (unlink(known_residue[i]) == 0 && out_fd >= 0) {
+      dprintf(out_fd, "tmp purge: removed %s\n", known_residue[i]);
+    }
+  }
   static const char *const residue_dirs[] = {"/data/local/tmp", NULL};
   for (size_t d = 0; residue_dirs[d] != NULL; ++d) {
     DIR *dir = opendir(residue_dirs[d]);
