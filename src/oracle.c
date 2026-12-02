@@ -221,6 +221,10 @@ uintptr_t scan_p0_pipe_oracle(void) {
   unsigned char page[PAGE_SIZE];
   size_t scan_size =
       p0_fingerprint_offsets[P0_FINGERPRINT_WORDS - 1] + sizeof(uint64_t);
+  if (scan_size > sizeof(page)) {
+    pr_error("p0 scan size %zu exceeds page buffer\n", scan_size);
+    return (uintptr_t)-1;
+  }
   uintptr_t best_slide = (uintptr_t)-1;
   int best_score = -1;
   int second_score = -1;
@@ -241,6 +245,11 @@ uintptr_t scan_p0_pipe_oracle(void) {
     changed_pages++;
     uint64_t sampled_words[P0_FINGERPRINT_WORDS];
     for (size_t word = 0; word < P0_FINGERPRINT_WORDS; word++) {
+      if (p0_fingerprint_offsets[word] + sizeof(sampled_words[word]) >
+          sizeof(page)) {
+        pr_error("p0 fingerprint offset[%zu] out of page\n", word);
+        return (uintptr_t)-1;
+      }
       memcpy(&sampled_words[word], page + p0_fingerprint_offsets[word],
              sizeof(sampled_words[word]));
     }
